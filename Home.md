@@ -38,3 +38,4 @@ Everything else on the Falcon's board is memory mapped -- that is it's assigned 
 
 We could, by putting some logic onto the Falcon's internal expansion connector use the 576KB allocated to the expansion slot, plus even dig up a few blocks of address space sat idle between other blocks, but the most we could ever hope to expand the Falcon's memory by would be a measly 1.5MB.
 
+![Falcon's memory issue](https://github.com/dh219/DFB/raw/main/images/DFB_memory.png)
