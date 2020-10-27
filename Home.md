@@ -81,8 +81,7 @@ It does mean we will have to negotiate with the on-board CPU to take over the Fa
 
 #### The design
 
-[First development card]
-
+* [First Development Card](https://github.com/dh219/DFB/wiki/First-development-card)
 
 ---
 
