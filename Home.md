@@ -67,7 +67,7 @@ The CT60 is **clearly** the gold standard for Falcon expansion boards. It's the 
 2) It's big. The board requires the space the PSU occupies, meaning the PSU has to move.
 2) It's a 68060. It's a Falcon, but it's not a Falcon030. I really quite like the 030 part.
 
-Please don't not buy a CT60. I'd buy one if I could justify it to the wife...
+Please do buy a CT60! I'd buy one if I could justify it to the wife.
 
 #### The idea, then
 
