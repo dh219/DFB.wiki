@@ -1,0 +1,40 @@
+## David's Falcon Booster
+
+#### An attempt to build a low-cost memory expansion and accelerator board for the Atari Falcon.
+
+The primary goals of the project are to:
+
+* Increase available RAM beyond the 14MB the stock Falcon can be expanded to;
+* Be low cost;
+* Provide some acceleration;
+* Allow the PSU to remain in the case;
+* Be open source.
+
+#### Rationale
+
+I still enjoy using my Atari Falcon but am frequently frustrated about the limitations of the 14MB maximum that a stock Falcon can address. I often use MiNT running multiple shells and unfortunately, with the absence of virtual memory in MiNT, RAM overhead is tight.
+
+I tried last year running Debian Linux on my Falcon, which is technically capable with even support for the EtherNEC-style network adapter I have, but the kernel wouldn't even fit in memory. The latest I could get to boot was a kernel from 2000 which was too old to support the EtherNEC.
+
+The Atari TT shares the same processor as the Falcon, but could support 10MB 'ST-RAM' (the same as the Falcon's) but an additional 256MB of 'TT-RAM'.
+
+The Amiga 4000, using a slightly inferior CPU could be upgraded to over 512MB (and later over 1GB).
+
+What's going on and what can I do about it?
+
+#### The physical restrictions of the Falcon
+
+The Falcon contains a full Motorola MC68030 CPU. This is a 32 bit processor with a programmable MMU. It has 32 address lines to allow it to address each individual byte of up to 4GB of memory. It has 32 data lines to allow it to transfer four bytes (a *long-word*) with every clock cycle. It has versions available that can run at up to 50MHz and is able to perform one memory transfer for every three clock cycles, allowing it to transfer around 60 MB per second. This would be quite impressive in a 1992 machine.
+
+Unfortunately, the Falcon can only work with around 10MB of data per second, and in reality far less, because of physical limitations in the design. Atari saved the full 32 bit computer implementation for the TT. The Falcon is, physically, limited.
+
+Firstly the Falcon's CPU is only 16MHz. The processor onboard is capable of 25MHz. The TT's ran at 32.
+
+Secondly the Falcon's data bus is only 16 lines wide. Half the data bus is simply not connected meaning memory transfer into and out of the CPU take twice as many cycles as they need to. The CPU is already half the speed of the TT so all memory transfers take 4 times as long.
+
+Thirdly the Falcon's address bus is only 24 lines wide. The 'top' 8 lines of the address bus are again, simply not connected. The theoretical maximum memory range the Falcon's CPU can address is 2^24 bytes: 16MB.
+
+Everything else on the Falcon's board is memory mapped -- that is it's assigned an address in that range for the purposes of the CPU communicating with it. We can't therefore have 16MB RAM (although virtually all 14MB boards really are 16MB boards). 512KB is used by the ROM, 128KB is allocated for the cartridge port, 576KB is set aside for the expansion port and the top block of memory is used for that device IO.
+
+We could, by putting some logic onto the Falcon's internal expansion connector use the 576KB allocated to the expansion slot, plus even dig up a few blocks of address space sat idle between other blocks, but the most we could ever hope to expand the Falcon's memory by would be a measly 1.5MB.
+
