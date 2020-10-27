@@ -16,7 +16,7 @@ Then I found a problem. TOS wouldn't boot at all with DFB enabled and FPU presen
 
 #### The reason
 
-An inspection of the [Falcon schematic](https://docs.dev-docs.org/htm/search.php?find=Falcon030+Schematic) reveals the problem: The data strobe (XDS030) line is wired directly to the 030 without going through the GALs. This line is not exposed on the stupid [expansion header](https://github.com/dh219/DFB/wiki/The-Falcon's-expansion-port)expansion header, so the external 030 cannot talk to the FPU!
+An inspection of the [Falcon schematic](https://docs.dev-docs.org/htm/search.php?find=Falcon030+Schematic) reveals the problem: The data strobe (XDS030) line is wired directly to the 030 without going through the GALs. This line is not exposed on the stupid [expansion header](https://github.com/dh219/DFB/wiki/The-Falcon's-expansion-port), so the external 030 cannot talk to the FPU!
 
 #### The workaround
 
