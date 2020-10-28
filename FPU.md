@@ -22,6 +22,8 @@ An inspection of the [Falcon schematic](https://docs.dev-docs.org/htm/search.php
 
 Fortunately the XDS030 line is nicely exposed adjacent to the DFB board going into the GAL at U62. On the falcon this line is pulled high with a 4.7k resistor, therefore if I link the external 030s DS line to pin 3 of U62 via a 180 Ohm resistor I can restore that link (the resistor prevents any short circuits if, for some reason, both sides are driven simultaneously and the value makes sure 'low' is below 0.2V).
 
-Of course this slightly breaks the 'plug and play' target of the DFB, **but** no soldering is required and it's only if you have an onboard FPU and wish to retain it. The mod can be as simple as removing U62, inserting a wire into the socket and plugging back in.
+I also made a small change to the firmware to drive the UDS and LDS lines, which are derived by that GAL as open-drain so I'm not driving both sides of the GAL.
 
-I do need to check that I'm not driving both sides of the circuit with UDS/LDS on the expansion header by doing this. I might need to make UDS/LDS open drain.
+![FPU hack](https://github.com/dh219/DFB/raw/main/wiki_resources/fpu_hack.jpeg)
+
+Of course this slightly breaks the 'plug and play' target of the DFB, **but** no soldering is required and it's only if you have an onboard FPU and wish to retain it. The mod can be as simple as removing U62, inserting a wire into the socket and plugging back in.
