@@ -35,7 +35,13 @@ A bodge wire or two later, this model gets fully up and running and able to thin
 
 ![Rev 2b with RAM and single bodge](https://github.com/dh219/DFB/raw/main/wiki_resources/rev2b_ram.jpeg)
 
+
 _insert more dev work narrative here_
 
 This is the revision that has managed to get to almost full functionality including booting directly from TOS, running at 48MHz and providing 1MB of Alt-RAM. The first real prototype.
 
+
+![Rev 2b performance with NVDI vs stock Falcon with NVDI](https://github.com/dh219/DFB/raw/main/wiki_resources/rev2b_performance.jpeg)
+
+
+This is great -- but it's not what I wanted. I wanted memory first, speed second. 1 megabyte isn't enough. It's time for [Revision 3](https://github.com/dh219/DFB/wiki/Third-development-card).
