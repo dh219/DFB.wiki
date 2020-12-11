@@ -1,6 +1,6 @@
 ## The first development card
 
-This was a small, unambitious card. Designed to fit entirely in the expansion card footprint, using a cheap 25MHz 030, with space for 1MB Alt-RAM and with a jumper to enable either the onboard clock or to take an external feed.
+This was a small, unambitious card. Designed to fit entirely in the expansion card footprint, using a cheap 33MHz 030, with space for 1MB Alt-RAM and with a jumper to enable either the onboard clock or to take an external feed.
 
 
 ![Rev1](https://github.com/dh219/DFB/raw/main/wiki_resources/rev1.jpeg)
