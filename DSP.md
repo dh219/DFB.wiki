@@ -30,4 +30,14 @@ The data strobe line is behaving very strangely; the XDTACK (second line) seems 
 
 This points to a logic problem generating XDTACK when accessing the DSP. It could be DFB will have to synthesise its own data transfer acknowledge and ignore the system-generated one when dealing with the DSP.
 
-This will be easier with DFBr3, as this does full width address decoding. More research on this is needed.
+### Further investigation
+
+I became suspicious of the appearance of a DSACK0 line from the DSP-handling GAL U44, so I probed the data lines as TOS404 access the DSP's control registers. As I feared, the outputs all appear on the upper data lines meaning an 8-bit data bus on the DSP. At this point I realised this was blindingly obvious on the schematic.
+
+![DSP schematic](https://github.com/dh219/DFB/raw/main/wiki_resources/DSP_schematic.png)
+
+Only 8 data lines (D16 to D8, or D31 to D24 on my board) are connected! 
+
+This is a problem on the DFBr2 board as it isn't able to decode DSP access and indicate an 8 bit bus to the CPU. Revision 3 (on order as this is being researched) will be able to, but worryingly, looking at the schematic, the CPU's A0 line appears to be connected on the DSP and this is not a line passed through on the [Falcon's expansion connector](https://github.com/dh219/DFB/wiki/The-Falcon's-expansion-port). I'm not yet convinced this is a line that's synthesised for me by the Falcon's motherboard. Results of testing pin 16 of GAL [U62](https://github.com/dh219/DFB/raw/main/wiki_resources/U62.png) are confusing.
+
+There must be a way around this as the CT60 handles it. One that'll have to be pushed back to Rev 3.
