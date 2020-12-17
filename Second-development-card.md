@@ -18,7 +18,7 @@ Rev 2b.
 ![Rev 2 before RAM added](https://github.com/dh219/DFB/raw/main/wiki_resources/rev2b_noram.jpeg)
 
 
-Rev 2 was a reversion to the PGA 030 and I decided I'd add space for an external oscillator directly onto the board. You'll also notice the upgrade to the 68030 CPU. A full, known good, 50MHz one fresh from the Exxos store, to rule out any issues on that front.
+Rev 2b saw a reversion to the PGA 030 and I decided I'd add space for an external oscillator directly onto the board. You'll also notice the upgrade to the 68030 CPU. A full, known good, 50MHz one fresh from the Exxos store, to rule out any issues on that front.
 
 _Dev work narrative to come_
 
