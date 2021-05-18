@@ -1,6 +1,6 @@
 ## Getting the DSP to work under Rev 3
 
-The DSP proved to be the hardest on-board nut to crack. It's peculiar in the Falcon in that it has only an 8 bit bus. This means all bus cycles to it have to be handled differently by the 030 and the circuitry to do that on the Falcon's motherboard is separate to all the other bus cycle logic.
+The DSP proved to be the [hardest](https://github.com/dh219/DFB/wiki/DSP-not-working-(rev2)) on-board nut to crack. It's peculiar in the Falcon in that it has only an 8 bit bus. This means all bus cycles to it have to be handled differently by the 030 and the circuitry to do that on the Falcon's motherboard is separate to all the other bus cycle logic.
 
 ### The bus (port) width & the control signals
 
