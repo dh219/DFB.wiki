@@ -57,3 +57,18 @@ The 030 is ready to start the next cycle, however, and issues its address and da
 A small time later, the 'correct' time for issuing DSACK0 comes around and the line goes low again. Even this is truncated, however, as by now our 030 has completed it's bus cycle, reacting to the short _runt_ assertion first seen. Strobes are released early, meaning DSACK0 goes high again -- too soon.
 
 The cycle now starts again. Strobes are issued, but one (onboard) cycle ago, they were issued as well -- the GAL thinks we've had two cycles of strobe assert! We see another _runt_ DSACK0... and so on.
+
+Ultimately, this is a problem caused by clock skew. Because of the way DFB1r3 generates the CPU clock, we're often a little late starting. COMBEL deals with this without problem, but the GAL-derived DTACK needs more work.
+
+### The solution
+
+Two solutions present themselves:
+
+* Mask the DTACK signal so that the DFB1 030 does not see the _runt_ signal.
+* Delay the 030 assertion of the AS and (U/L)DS strobes to the start of the next 16MHz clock cycle so that the GALs do not issue the _runt_ signal.
+
+The first is probably the most technically elegant and will probably lead to the least latency.
+
+The second, however, is simpler to implement in the DFB1 logic. The second, therefore is what I have chosen.
+
+This does mean that writing four bytes now takes two (16MHz) cycles longer than stock. This [b]could[/b] be a problem for high-data-rate DSP programs when not running at 50MHz mode (which would surely make up for it), but until such problems come to light, I intend to leave it like this.
