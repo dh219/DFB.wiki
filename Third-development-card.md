@@ -13,6 +13,8 @@ Five status LEDs are added for the pure opulent indulgence of things. There are 
 
 ### The first truly working board
 
+![DFB1r3 running at 50MHz](https://github.com/dh219/DFB/raw/main/wiki_resources/DFB1r3_working.jpeg)
+
 After a lot of firmware development DFB1r3 has achieved:
 
 * 16MHz mode
